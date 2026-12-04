@@ -1,9 +1,10 @@
 package com.example.demo.library.controller;
 
 import com.example.demo.library.model.dto.book.BookResponse;
-import com.example.demo.library.model.entity.Author;
 import com.example.demo.library.model.entity.Book;
 import com.example.demo.library.service.BookService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
@@ -12,11 +13,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/books")
-public class BookRestController {
+@RequiredArgsConstructor
+@SecurityRequirement(name = "bearerauth")
+@Tag(name = "BookAPI Controller", description = "endpoints for books")
+public class BookController {
 
     private final BookService bookService;
-
-    public BookRestController(BookService bookService) {this.bookService = bookService;}
 
     @GetMapping("/books")
     public List<Book> getAllBooks() { return bookService.getAll();}

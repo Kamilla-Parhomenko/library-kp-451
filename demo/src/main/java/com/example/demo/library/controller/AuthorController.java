@@ -1,22 +1,24 @@
 package com.example.demo.library.controller;
 
 import com.example.demo.library.model.dto.author.AuthorResponse;
-import com.example.demo.library.model.dto.book.BookResponse;
 import com.example.demo.library.model.entity.Author;
 import com.example.demo.library.service.AuthorService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-public class AuthorRestController {
+@RequiredArgsConstructor
+@RequestMapping("/api/authors")
+@SecurityRequirement(name = "bearerauth")
+@Tag(name = "AuthorAPI Controller", description = "endpoints for authors")
+public class AuthorController {
 
     private final AuthorService auservice;
-
-    public AuthorRestController(AuthorService auservice){
-        this.auservice = auservice;
-    }
 
     @GetMapping("/")
     public List<Author> getAllAuthors(){

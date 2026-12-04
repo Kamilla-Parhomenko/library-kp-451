@@ -1,24 +1,19 @@
 package com.example.demo.library.model.dto.author;
 
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
+@AllArgsConstructor
+@NoArgsConstructor
 public class AuthorRequest {
-
-    private Long id;
+    @NotBlank
     private String fullname;
+    @NotBlank
     private String country;
+    @NotBlank
     private String birthdate;
 
-    public AuthorRequest(Long id, String fullname, String country, String birthdate) {
-        this.id = id;
-        this.fullname = fullname;
-        this.country = country;
-        this.birthdate = birthdate;
-    }
 }

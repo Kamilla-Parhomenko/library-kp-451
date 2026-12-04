@@ -2,14 +2,18 @@ package com.example.demo.library.controller;
 
 
 import com.example.demo.library.model.dto.auth.AuthResponse;
+import com.example.demo.library.model.dto.auth.LoginRequest;
+import com.example.demo.library.model.dto.auth.LoginResponse;
 import com.example.demo.library.model.dto.auth.RegisterRequest;
 import com.example.demo.library.model.entity.User;
 import com.example.demo.library.service.AuthService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
@@ -20,15 +24,20 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping
+@Tag(name = "AuthAPI Controller", description = "endpoints for auth")
 public class AuthController {
 
     private final AuthService authService;
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository;
 
-    @GetMapping("/api/auth")
-    public Map<String, String> crsf(CsrfToken token) {
-        return Map.of("headername", token.getHeaderName(), "token", token.getToken());
+    @GetMapping("/csrf")
+    public Map<String, String> csrf(CsrfToken token){
+
+        return Map.of(
+                "headerName", token.getHeaderName(),
+                "token", token.getToken()
+        );
     }
 
     @PostMapping("/register")
@@ -39,4 +48,26 @@ public class AuthController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+
+        return authService.login(request);
+    }
+
+        @GetMapping("/me")
+    public AuthResponse me(Authentication auth) {
+        String role = auth.getAuthorities()
+                .iterator()
+                .next()
+                .getAuthority()
+                .replaceFirst("^ROLE_", "");
+
+        return new AuthResponse(
+                "Authenticated user",
+                auth.getName(),
+                role
+        );
+    }
+
 }
