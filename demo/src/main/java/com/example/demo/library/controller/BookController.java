@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +35,7 @@ public class BookController {
     @GetMapping("/{id}")
     public Book getBookById(@PathVariable Long id){return bookService.getById(id);}
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/")
     public Book createBook(Book book) { return bookService.create(book); }
 
