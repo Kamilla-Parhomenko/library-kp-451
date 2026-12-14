@@ -1,7 +1,8 @@
 package com.example.demo.library.model.dto.auth;
 
 public record LoginResponse(
-        String username,
-        String token
+        String token,
+        String tokenType,
+        String refreshToken
 ) {
 }
