@@ -4,10 +4,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public class RefreshTokenRequest {
+public record RefreshTokenRequest (
 
-    @Schema(description = "refresh token")
-    @NotBlank
-    @Size(max = 120)
-    public String refreshtoken;
-}
+        @Schema(description = "refresh token")
+        @NotBlank
+        @Size(max = 120) String refreshtoken)
+{}

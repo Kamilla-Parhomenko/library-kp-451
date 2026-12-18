@@ -92,10 +92,10 @@ public class AuthService {
 
         String newAccessToken = jwtService.generateToken(user.getUsername(), user.getRole().name());
 
-        return new LoginResponse(newAccessToken, "Bearer", request.refreshtoken);
+        return new LoginResponse(newAccessToken, "Bearer", request.refreshtoken());
     }
 
     public void logout(RefreshTokenRequest request){
-        refreshTokenService.deleteRefreshToken(request.refreshtoken);
+        refreshTokenService.deleteRefreshToken(request.refreshtoken());
     }
 }
