@@ -6,6 +6,7 @@ import com.example.demo.library.service.AuthorService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -47,12 +48,12 @@ public class AuthorController {
     @Parameter(description = "unique author id")
     public Author getAuthorById(@PathVariable Long id){return auservice.getAuthorById(id);}
 
-//    @ApiResponse({
-//            @ApiResponse(responseCode = "201", description = "author created!"),
-//            @ApiResponse(responseCode = "400", description = "invalid request data."),
-//            @ApiResponse(responseCode = "401", description = "authentification required"),
-//            @ApiResponse(responseCode = "403", description = "admin accsess required")
-//    })
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "author created!"),
+            @ApiResponse(responseCode = "400", description = "invalid request data."),
+            @ApiResponse(responseCode = "401", description = "authentification required"),
+            @ApiResponse(responseCode = "403", description = "admin accsess required")
+    })
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "create an author", description = "creates authors")
     @PostMapping("/")

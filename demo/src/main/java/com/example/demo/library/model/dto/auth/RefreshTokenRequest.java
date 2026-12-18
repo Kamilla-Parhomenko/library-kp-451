@@ -9,5 +9,5 @@ public class RefreshTokenRequest {
     @Schema(description = "refresh token")
     @NotBlank
     @Size(max = 120)
-    String refreshtoken
+    public String refreshtoken;
 }

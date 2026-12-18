@@ -2,10 +2,8 @@ package com.example.demo.library.service;
 
 
 import com.example.demo.library.exceptions.BadRequestException;
-import com.example.demo.library.model.dto.auth.AuthResponse;
-import com.example.demo.library.model.dto.auth.LoginRequest;
-import com.example.demo.library.model.dto.auth.LoginResponse;
-import com.example.demo.library.model.dto.auth.RegisterRequest;
+import com.example.demo.library.model.dto.auth.*;
+import com.example.demo.library.model.entity.RefreshToken;
 import com.example.demo.library.model.entity.User;
 import com.example.demo.library.model.enums.Role;
 import com.example.demo.library.repository.UserRepository;
@@ -16,6 +14,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -27,6 +26,7 @@ public class AuthService {
     private final SecurityContextRepository securityContextRepository;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final RefreshTokenService refreshTokenService;
 
     public AuthResponse register(RegisterRequest request) {
 
@@ -64,6 +64,7 @@ public class AuthService {
 
 
 
+    @Transactional
     public LoginResponse login(
             LoginRequest request
     ) {
@@ -80,6 +81,21 @@ public class AuthService {
                 user.getUsername(),
                 user.getRole().name()
         );
-        return new LoginResponse(token, "Bearer");
+
+        String refreshToken = refreshTokenService.createRefreshToken(user);
+        return new LoginResponse(token, "Bearer", refreshToken);
+    }
+
+    @Transactional
+    public LoginResponse refresh(RefreshTokenRequest request){
+        User user = refreshTokenService.validateRefreshToken(request.refreshtoken());
+
+        String newAccessToken = jwtService.generateToken(user.getUsername(), user.getRole().name());
+
+        return new LoginResponse(newAccessToken, "Bearer", request.refreshtoken);
+    }
+
+    public void logout(RefreshTokenRequest request){
+        refreshTokenService.deleteRefreshToken(request.refreshtoken);
     }
 }

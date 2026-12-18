@@ -1,12 +1,10 @@
 package com.example.demo.library.controller;
 
 
-import com.example.demo.library.model.dto.auth.AuthResponse;
-import com.example.demo.library.model.dto.auth.LoginRequest;
-import com.example.demo.library.model.dto.auth.LoginResponse;
-import com.example.demo.library.model.dto.auth.RegisterRequest;
+import com.example.demo.library.model.dto.auth.*;
 import com.example.demo.library.model.entity.User;
 import com.example.demo.library.service.AuthService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +38,7 @@ public class AuthController {
         );
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         AuthResponse response = authService.register(request);
@@ -49,13 +48,14 @@ public class AuthController {
                 .body(response);
     }
 
+    @ResponseStatus(HttpStatus.OK)
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
 
         return authService.login(request);
     }
 
-        @GetMapping("/me")
+    @GetMapping("/me")
     public AuthResponse me(Authentication auth) {
         String role = auth.getAuthorities()
                 .iterator()
@@ -70,4 +70,14 @@ public class AuthController {
         );
     }
 
+    @Operation(summary = "refresh token")
+    @GetMapping("/refresh")
+    public LoginResponse refresh(@Valid @RequestBody RefreshTokenRequest request){
+        return authService.refresh(request);
+    }
+
+    @PostMapping("/logout")
+    public void logout(@Valid @RequestBody RefreshTokenRequest request){
+        authService.logout(request);
+    }
 }
